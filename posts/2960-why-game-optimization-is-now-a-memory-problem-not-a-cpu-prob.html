@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Game Optimization Is Now a Memory Problem, Not a CPU Problem — Black Snowman Brief</title>
+<meta name="description" content="The biggest performance bottleneck in modern game development is no longer how fast a CPU calculates, but the physical delay of moving data from main memory to ">
+<link rel="canonical" href="https://snowmans.sunphs2002.workers.dev/posts/2960-why-game-optimization-is-now-a-memory-problem-not-a-cpu-prob.html">
+<meta property="og:title" content="Why Game Optimization Is Now a Memory Problem, Not a CPU Problem">
+<meta property="og:description" content="The biggest performance bottleneck in modern game development is no longer how fast a CPU calculates, but the physical delay of moving data from main memory to ">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blacksnowmans.github.io/blacksnowman/img/post2960_1.jpg">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VH6TFNDE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6VH6TFNDE1');</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d540751729ea4b4a813e081466d5b8f3"}'></script>
+</head><body>
+<header class="top"><a class="home" href="../index.html">Black Snowman Brief</a><a class="lang-switch" href="../ko/posts/2960-why-game-optimization-is-now-a-memory-problem-not-a-cpu-prob.html">한국어</a></header>
+<main class="post">
+  <h1>Why Game Optimization Is Now a Memory Problem, Not a CPU Problem</h1>
+  <p class="meta"><time datetime="2026-12-02">December 02, 2026</time></p>
+  <p><img src="https://blacksnowmans.github.io/blacksnowman/img/post2960_1.jpg" alt="Why Game Optimization Is Now a Memory Problem, Not a CPU Problem | 검은색눈사람"></p>
+  <p>The biggest performance bottleneck in modern game development is no longer how fast a CPU calculates, but the physical delay of moving data from main memory to the processor—a hardware gap known as the Memory Wall.</p>
+<ul>
+<li><b>A 100-fold hardware gap:</b> Reading from the closest CPU cache takes roughly 1 nanosecond compared to about 100 nanoseconds for main memory (RAM), leaving fast processors idle whenever scattered data misses the 64-byte cache lines loaded on each fetch.</li>
+<li><b>Replacing objects with data layouts:</b> Traditional Object-Oriented Programming (OOP) bundles unrelated traits like health, position, and inventory into a single object, whereas Data-Oriented Design (DOD) and Structure of Arrays (SoA) group identical fields sequentially so hardware prefetching runs without wasting cache space.</li>
+<li><b>Low-level precision over raw pointers:</b> Developers squeeze out extra performance using bitmasks to check dozens of status flags in one operation, sparse sets to delete active entities without shifting arrays, and versioned handles to prevent crashing dangling pointers when arrays resize.</li>
+<li><b>Engine ecosystems in transition:</b> Unreal Engine combats Garbage Collection frame hitches with incremental reachability analysis, object pooling, and its Mass framework, while Unity pushes its Entity Component System (ECS) via DOTS—yet both face steep practical hurdles in everyday production.</li>
+</ul>
+<h2>The cost of hardware-first engineering</h2>
+<p>The shift from OOP to DOD and ECS marks a clear divide between developer convenience and hardware reality. Even classic data structures like linked lists—or Unreal's default per-Actor update loops—break down when simulating tens of thousands of units, a memory bottleneck famously documented by the developers of Factorio. When every unit update forces the CPU to hunt across fragmented memory addresses, clever algorithms cannot save frame rates.</p>
+<p>Yet the slow commercial adoption of Unity's DOTS, even after years of refinement through Unity 6, shows why pure ECS remains a tough sell. Stripping away object abstractions makes debugging harder, clashes with legacy Monobehaviour assets, and forces painful retraining for teams used to intuitive OOP workflows. Writing UI logic or simple gameplay systems in strict ECS trades too much productivity for speed gains players will never notice.</p>
+<p>For most studios, the practical answer is a hybrid architecture rather than ideological purity. Standard object-oriented tools still serve everyday game logic well, while data-oriented layouts, sparse sets, and ECS frameworks are best reserved for heavy-duty bottlenecks—dense crowds, projectiles, and large-scale simulations—where memory efficiency determines whether a game is playable at all.</p><p style="text-align:right; color:#b0b0b0;">ⓒ 검은색눈사람 · sunphs2002</p>
+</main>
+<footer class="foot"><a href="../index.html">← All posts</a> · <a href="../privacy.html">Privacy</a></footer>
+</body></html>
