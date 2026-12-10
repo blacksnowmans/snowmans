@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Two-Person Korean Studio Built an AI Game Intro Without Burning Their Budget — Black Snowman Brief</title>
+<meta name="description" content="Creating cinematic game trailers with generative AI requires a structured, multi-stage engineering pipeline—combining 3D camera pre-visualization, low-resolutio">
+<link rel="canonical" href="https://snowmans.sunphs2002.workers.dev/posts/3239-how-a-two-person-korean-studio-built-an-ai-game-intro-withou.html">
+<meta property="og:title" content="How a Two-Person Korean Studio Built an AI Game Intro Without Burning Their Budget">
+<meta property="og:description" content="Creating cinematic game trailers with generative AI requires a structured, multi-stage engineering pipeline—combining 3D camera pre-visualization, low-resolutio">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blacksnowmans.github.io/blacksnowman/img/post3239_1.jpg">
+<link rel="stylesheet" href="../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VH6TFNDE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6VH6TFNDE1');</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d540751729ea4b4a813e081466d5b8f3"}'></script>
+</head><body>
+<header class="top"><a class="home" href="../index.html">Black Snowman Brief</a><a class="lang-switch" href="../ko/posts/3239-how-a-two-person-korean-studio-built-an-ai-game-intro-withou.html">한국어</a></header>
+<main class="post">
+  <h1>How a Two-Person Korean Studio Built an AI Game Intro Without Burning Their Budget</h1>
+  <p class="meta"><time datetime="2026-12-08">December 08, 2026</time></p>
+  <p><img src="https://blacksnowmans.github.io/blacksnowman/img/post3239_1.jpg" alt="How a Two-Person Korean Studio Built an AI Game Intro Without Burning Their Budget | 검은색눈사람"></p>
+  <p>Creating cinematic game trailers with generative AI requires a structured, multi-stage engineering pipeline—combining 3D camera pre-visualization, low-resolution motion testing, and strict cost controls—rather than simple text prompts.</p>
+<ul>
+<li><b>The Challenge:</b> A two-person South Korean indie game team, lacking animation and sound design backgrounds, needed a high-quality opening cinematic for their upcoming Steam demo, tentatively titled "Slime Land Grab."</li>
+<li><b>The Pitfall:</b> Direct text-to-video prompting created severe visual continuity errors—such as shifting character sizes and morphing backgrounds—while rapidly depleting paid AI generation credits.</li>
+<li><b>The Solution:</b> The developers built a rigid pipeline using Anthropic’s Claude to generate Blender scripts for free 3D camera blockouts, connected the Higgsfield video model via Claude’s Model Context Protocol (MCP), and handled audio using integrated ElevenLabs models.</li>
+<li><b>The Strategy:</b> By locking in art styles on 2D images and testing motion at 480p resolution before executing final 1080p renders, the studio reduced potential generation costs by more than 80 percent.</li>
+</ul>
+<h2>Controlling Generative Chaos with 3D Pre-Visualization</h2>
+<p>For small game studios, video AI models present a classic trap: raw text prompts lack the spatial awareness required for precise camera angles and character proportions. The Korean developers bypassed this limitation by using Claude to output Python scripts for Blender, an open-source 3D software. This generated simple blockouts using basic geometric shapes to lock down camera movement, focal length, and timing. Fixing composition errors at the script stage consumed text tokens rather than expensive video rendering credits.</p>
+<p>When transitioning to video generation, the team adopted a strict "low-cost lock-in" protocol. They first finalized character designs on single 2D images (costing roughly 2 credits each) and tested scene motion at 480p resolution (3 credits per second). When AI models failed to respect scale—such as making a slime character disproportionately larger than a spaceship—the developers manually composited elements in image editors before re-feeding them to the AI. Only fully verified scenes were upgraded to final 1080p renders, which cost 16 credits per second—more than five times the low-res rate.</p>
+<h2>A Pragmatic Blueprint for AI Integration</h2>
+<p>The studio further streamlined production by linking Higgsfield’s video generator directly into the Claude Desktop app via Anthropic’s Model Context Protocol (MCP). This setup allowed the team to issue storyboard commands, inspect previews, and log credit usage within a single chat interface. Cinematic audio and sound effects were subsequently designed using Higgsfield’s native ElevenLabs integration, guided by detailed timeline prompts structured by Claude.</p>
+<p>This case highlights how small South Korean indie developers are approaching generative AI with an engineering mindset. Rather than viewing generative tools as automatic content creators, the developers treated them as render engines that require human composition, strict asset staging, and rigorous budget tracking to produce commercial-grade results.</p><p style="text-align:right; color:#b0b0b0;">ⓒ 검은색눈사람 · sunphs2002</p>
+</main>
+<footer class="foot"><a href="../index.html">← All posts</a> · <a href="../privacy.html">Privacy</a></footer>
+</body></html>
