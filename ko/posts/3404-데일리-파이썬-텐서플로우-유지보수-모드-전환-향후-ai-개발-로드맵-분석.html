@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[데일리 파이썬] 텐서플로우 유지보수 모드 전환, 향후 AI 개발 로드맵 분석 — 블랙 스노우맨 브리프</title>
+<meta name="description" content="구글이 텐서플로우(TensorFlow)의 신규 기능 개발을 중단하고 **텐서플로우 유지보수 모드** 전환을 공식화하면서 AI 업계의 한 시대가 저물고 있다. 12월 11일 파이썬 생태계의 가장 뜨거운 뉴스는 단연 구글의 전략 수정이며, 이는 향후 AI 모델 개발의 주도권이 파이토치(Py">
+<link rel="canonical" href="https://sunphs2002.tistory.com/3496">
+<meta property="og:title" content="[데일리 파이썬] 텐서플로우 유지보수 모드 전환, 향후 AI 개발 로드맵 분석">
+<meta property="og:description" content="구글이 텐서플로우(TensorFlow)의 신규 기능 개발을 중단하고 **텐서플로우 유지보수 모드** 전환을 공식화하면서 AI 업계의 한 시대가 저물고 있다. 12월 11일 파이썬 생태계의 가장 뜨거운 뉴스는 단연 구글의 전략 수정이며, 이는 향후 AI 모델 개발의 주도권이 파이토치(Py">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blacksnowmans.github.io/blacksnowman/img/post3404_1.jpg">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6VH6TFNDE1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6VH6TFNDE1');</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d540751729ea4b4a813e081466d5b8f3"}'></script>
+</head><body>
+<header class="top"><a class="home" href="../index.html">블랙 스노우맨 브리프</a><a class="lang-switch" href="../../posts/3404-데일리-파이썬-텐서플로우-유지보수-모드-전환-향후-ai-개발-로드맵-분석.html">English</a></header>
+<main class="post">
+  <h1>[데일리 파이썬] 텐서플로우 유지보수 모드 전환, 향후 AI 개발 로드맵 분석</h1>
+  <p class="meta"><time datetime="2026-12-12">2026년 12월 12일</time></p>
+  <p><img src="https://blacksnowmans.github.io/blacksnowman/img/post3404_1.jpg" alt="[데일리 파이썬] 텐서플로우 유지보수 모드 전환, 향후 AI 개발 로드맵 분석 | 검은색눈사람"></p>
+  
+구글이 텐서플로우(TensorFlow)의 신규 기능 개발을 중단하고 **텐서플로우 유지보수 모드** 전환을 공식화하면서 AI 업계의 한 시대가 저물고 있다. 12월 11일 파이썬 생태계의 가장 뜨거운 뉴스는 단연 구글의 전략 수정이며, 이는 향후 AI 모델 개발의 주도권이 파이토치(PyTorch)와 JAX로 완전히 넘어갔음을 보여주는 지표다. 
+
+<p style="text-align:center; margin:30px 0;"><img alt="본문 이미지 1 | 검은색눈사람" decoding="async" height="630" src="https://blacksnowmans.github.io/blacksnowman/img/post3404_1.jpg" style="max-width:100%; height:auto; border-radius:8px;" width="1200"/></p>
+
+라이브러리 하나가 업데이트를 멈추는 차원을 넘어, 개발자들이 어떤 도구에 시간을 투자해야 할지 결정해야 하는 중대한 분기점에 서 있다. 구글은 기존 프로젝트의 안정성은 보장하되 신규 생성형 AI 작업에는 Keras 3나 JAX를 사용할 것을 권고하고 있으며, 이러한 변화는 오늘 발표된 다양한 보안 패치 및 산업계의 AI 혁신 사례와 맞물려 파이썬 개발자들에게 새로운 학습 지도를 요구하고 있다.
+<p style="text-align:center; color:#ffffff; background-color:#1b1e33; font-weight:bold;">📅 검은색눈사람 데일리 브리핑 · 파이썬 · 49회</p>
+<div style="background-color:#fafafa; border:1px solid #e5e5e5; border-radius:6px; padding:16px 20px; margin:24px 0;"><p style="margin:0 0 8px 0;"><b>📑 목차</b></p><ol style="margin:0; padding-left:20px; line-height:1.8;"><li style="margin-bottom:4px;"><a href="#sec1" style="color:#37474f; text-decoration:none;">구글 텐서플로우 유지보수 모드 전환과 AI 라이브러리 시장의 지각변동</a></li><li style="margin-bottom:4px;"><a href="#sec2" style="color:#37474f; text-decoration:none;">라이브러리 생태계 업데이트 및 보안 취약점 경고</a></li><li style="margin-bottom:4px;"><a href="#sec3" style="color:#37474f; text-decoration:none;">AI 실무 적용 사례와 글로벌 기업 동향</a></li><li style="margin-bottom:4px;"><a href="#sec4" style="color:#37474f; text-decoration:none;">개발자 커뮤니티와 교육 시장의 파이썬 열풍</a></li></ol></div><h2 id="sec1">구글 텐서플로우 유지보수 모드 전환과 AI 라이브러리 시장의 지각변동</h2><p style="text-align:center; margin:30px 0;"><img alt="구글 텐서플로우 유지보수 모드 전환과 AI 라이브러리 시장의 지각변동 요약: 11년 만에 마침표를 찍는 텐서플로우의 새로운 여정 / 파이토치 점유율 상승에 따른 구글의 전략적 후퇴와 Keras 3 / 새로운 생성형 AI 표준으로 떠오르는 JAX와 TorchTPU | 검은색눈사람" decoding="async" height="630" loading="lazy" src="https://blacksnowmans.github.io/blacksnowman/img/post3404_2.jpg" style="max-width:100%; height:auto; border-radius:8px;" width="1200"/></p>
+<h3>11년 만에 마침표를 찍는 텐서플로우의 새로운 여정</h3>
+구글이 텐서플로우 2.22 버전을 기점으로 해당 라이브러리를 유지보수 모드(Maintenance Mode)로 전환한다고 발표했다. 2015년 오픈소스로 공개된 이후 딥러닝 대중화를 이끌었던 상징적인 도구가 이제는 새로운 기능 추가 없이 기존 코드의 버그 수정과 보안 업데이트에만 집중하게 된 것이다. 2015년 12월, 텐서플로우가 처음 세상에 나와 딥러닝의 문턱을 낮추던 그 시절을 기억하는 이들에게는 격세지감을 느끼게 하는 대목이다. 11년이라는 시간 동안 수많은 논문과 상용 서비스의 뼈대가 되었던 도구가 사실상 개발 중단 단계에 접어들었다는 소식은 개발 커뮤니티에 작지 않은 충격을 주고 있다.<br/>
+
+이번 결정은 구글 내부에서도 생성형 AI와 대규모 언어 모델(LLM) 개발의 효율성을 극대화하기 위한 자원 재배치의 일환으로 읽힌다. 텐서플로우는 정적 그래프 방식 특유의 안정성 덕분에 엔터프라이즈 환경에서 강력한 지지를 받았지만, 연구 개발 단계에서의 유연성 부족이 발목을 잡았다. 구글은 텐서플로우 2.22 이후의 신규 로드맵을 제시하는 대신, 유지보수 계획을 재확인하며 기존 사용자들을 안심시키는 데 주력하는 모양새다.<br/>
+
+현장에서는 이미 예견된 수순이었다는 반응이 지배적이다. 대다수의 최신 AI 연구가 다른 프레임워크에서 이루어지고 있는 상황에서 구글이 텐서플로우를 고집하기보다는 실리를 택한 것으로 보인다. 특정 도구의 승패를 넘어, 기술의 수명 주기가 얼마나 빠르게 회전하는지를 보여주는 사례이며 개발자들에게는 "익숙한 도구와의 작별"을 준비해야 한다는 신호를 보낸 셈이다.
+
+<h3>파이토치 점유율 상승에 따른 구글의 전략적 후퇴와 Keras 3</h3>
+텐서플로우가 물러난 자리를 차지한 것은 단연 파이토치다. 최근 조사에 따르면 **파이토치 점유율**은 연구와 실무 모두에서 텐서플로우를 압도하고 있으며, 구글조차 자사 플랫폼에서 파이토치 지원을 강화하고 있는 실정이다. 구글이 텐서플로우 신규 개발을 멈춘 배경에는 이러한 시장의 냉정한 선택이 자리 잡고 있다. 개발자들은 더 이상 복잡한 텐서플로우의 문법에 매달리기보다 직관적이고 파이썬 친화적인 파이토치로 이동하고 있다.<br/>
+
+이러한 흐름 속에서 구글이 제시한 대안은 <b style="color:#1976d2;">Keras 3</b>다. Keras 3는 텐서플로우뿐만 아니라 파이토치, JAX를 백엔드로 모두 사용할 수 있는 멀티 백엔드 프레임워크로 진화했다. 즉, 구글은 텐서플로우라는 특정 엔진에 집착하기보다 'Keras'라는 상위 인터페이스를 통해 파이토치 사용자들까지 흡수하려는 전략을 취하고 있다. 라이브러리 간의 벽을 허물고 개발자가 원하는 엔진을 자유롭게 선택할 수 있게 하겠다는 의도다.<br/>
+
+결국 <span style="background-color:#fff9c4;">구글 텐서플로우 중단</span>은 완전한 소멸이 아니라 전략적 통합에 가깝다. Keras 3를 통해 텐서플로우의 유산을 이어가되, 실제 연산 엔진은 시장의 대세인 파이토치나 고성능 연산에 특화된 JAX를 쓰도록 유도하는 방식이다. 개발자 입장에서는 프레임워크 선택의 고민이 줄어드는 동시에, 하부 엔진에 대한 이해도가 더 중요해지는 기묘한 상황을 맞이하게 됐다.
+
+<h3>새로운 생성형 AI 표준으로 떠오르는 JAX와 TorchTPU</h3>
+구글은 신규 생성형 AI 워크로드에 대해 **JAX**와 TorchTPU 사용을 강력히 권고하고 있다. 텐서플로우가 무거운 범용 프레임워크였다면, JAX는 고성능 수치 계산과 자동 미분에 최적화되어 있어 대규모 모델 학습에 훨씬 유리하다. 구글 내부의 핵심 AI 모델들도 이미 JAX 기반으로 전환된 지 오래이며, 이번 발표를 통해 JAX가 구글 AI 생태계의 차세대 주인공임을 공식화한 것이다.<br/>
+
+JAX 사용법에 익숙해지는 것은 이제 선택이 아닌 필수가 되고 있다. 넘파이(NumPy)와 유사한 인터페이스를 가지면서도 GPU와 TPU에서 압도적인 가속 성능을 보여주는 JAX는 특히 구글의 하드웨어 인프라와 결합했을 때 최고의 효율을 낸다. 이와 함께 TorchTPU를 언급한 점도 흥미로운데, 이는 파이토치 사용자들도 구글의 하드웨어 가속기인 TPU를 원활하게 쓸 수 있도록 지원을 아끼지 않겠다는 뜻으로 풀이된다.<br/>
+
+전체적인 **AI 라이브러리 트렌드**는 '경량화'와 '특화'로 흐르고 있다. 텐서플로우처럼 모든 것을 다 담으려던 거대 프레임워크의 시대가 가고, 연구는 파이토치, 고성능 연산은 JAX, 인터페이스는 Keras로 분화되는 양상이다. 이러한 흐름을 읽지 못하고 과거의 방식에만 머물러 있다면, 급변하는 AI 개발 환경에서 도태될 위험이 크다는 사실을 이번 구글의 발표가 증명하고 있다.
+
+<div style="background-color:#fff3e0; border:2px dashed #ff9800; padding:20px; margin-bottom:30px; border-radius:8px;">
+<h4 style="margin:0 0 10px 0; color:#ef6c00; font-size:20px;">💡 <b style="color:#ef6c00;">텐서플로우 유지보수 전환 핵심 요약</b></h4>
+<ul style="margin:0; padding-left:20px; line-height:1.8; text-align:left;">
+<li>텐서플로우 v2.22를 마지막으로 신규 기능 개발 중단 및 유지보수 모드 진입</li>
+<li>구글은 신규 생성형 AI 프로젝트에 Keras 3, JAX, TorchTPU 활용 권고</li>
+<li>파이토치의 시장 지배력 인정과 멀티 백엔드 생태계로의 전략적 이동</li>
+</ul>
+</div>
+<h2 id="sec2">라이브러리 생태계 업데이트 및 보안 취약점 경고</h2><p style="text-align:center; margin:30px 0;"><img alt="라이브러리 생태계 업데이트 및 보안 취약점 경고 요약: pgAdmin 4와 PostgreSQL에서 발견된 심각한 보안 이슈 / GStreamer 1.28.10 릴리스와 미디어 프레임워크의 보안 강화 | 검은색눈사람" decoding="async" height="630" loading="lazy" src="https://blacksnowmans.github.io/blacksnowman/img/post3404_3.jpg" style="max-width:100%; height:auto; border-radius:8px;" width="1200"/></p>
+<h3>pgAdmin 4와 PostgreSQL에서 발견된 심각한 보안 이슈</h3>
+데이터베이스 관리 도구인 pgAdmin 4에서 무려 14개의 보안 취약점이 한꺼번에 공개되어 관리자들의 주의가 요구된다. 이번에 발견된 결함 중에는 <b style="color:#d32f2f;">로그인 인증을 우회</b>하거나 시스템에서 임의의 명령을 실행할 수 있는 치명적인 위험이 포함되어 있다. 파이썬 기반으로 작성된 pgAdmin은 전 세계 PostgreSQL 사용자들에게 필수적인 도구인 만큼, 이번 보안 사고의 파급력은 상당할 것으로 보인다.<br/>
+
+특히 공격자가 로그인을 거치지 않고 데이터베이스 권한을 획득할 수 있다는 점은 기업 내부 데이터 유출과 직결되는 심각한 문제다. 보안 전문가들은 즉시 최신 버전으로 업데이트할 것을 권고하고 있으며, 외부 노출이 잦은 환경일수록 패치 적용을 서둘러야 한다고 경고한다. 파이썬 라이브러리의 편리함 뒤에 숨겨진 보안 허점이 시스템 전체를 위협할 수 있음을 보여주는 대목이다.<br/>
+
+데이터베이스 인프라는 한 번 뚫리면 복구가 거의 불가능한 피해를 입힌다. 이번 pgAdmin 사례는 우리가 사용하는 오픈소스 관리 도구들에 대한 주기적인 보안 점검이 얼마나 중요한지 다시금 깨닫게 한다. 기능을 쓰는 것에 그치지 않고, 해당 도구가 의존하고 있는 파이썬 패키지들의 취약점 리포트를 상시 모니터링하는 습관이 필요하다.
+
+<h3>GStreamer 1.28.10 릴리스와 미디어 프레임워크의 보안 강화</h3>
+멀티미디어 프레임워크 GStreamer가 1.28.10 버전을 출시하며 다수의 보안 수정 사항을 반영했다. 이번 업데이트에서 특히 주목할 점은 **Rust 언어로 작성된 H.263+ RTP 페이로더 및 디페이로더**의 추가다. 메모리 안전성이 보장되는 Rust를 핵심 모듈에 도입함으로써, 기존 C/C++ 기반에서 발생하기 쉬웠던 메모리 오염 취약점을 근본적으로 차단하려는 시도가 엿보인다.<br/>
+
+미디어 처리 과정은 복잡한 데이터 스트림을 다루기 때문에 해커들의 단골 공격 대상이 되곤 한다. GStreamer 팀은 이번 패치를 통해 알려진 보안 허점들을 대거 메웠으며, 실시간 스트리밍 환경에서의 안정성을 크게 향상시켰다. 파이썬 바인딩을 통해 GStreamer를 활용하는 개발자들은 이번 마이너 업데이트가 시스템의 보안 강도를 결정짓는 중요한 요소임을 인지해야 한다.<br/>
+
+최근 오픈소스 생태계에서는 이처럼 기존 라이브러리를 유지하면서도 보안이 취약한 부분에 Rust를 이식하는 '점진적 현대화'가 유행하고 있다. GStreamer의 이번 행보는 파이썬 개발자들에게도 적지 않은 영향을 미치고 있다. 우리가 사용하는 수많은 파이썬 라이브러리 내부가 점차 안전한 언어로 교체되고 있으며, 이러한 변화가 전체적인 소프트웨어 공급망 보안을 강화하고 있다.
+
+<div style="background-color:#ffebee; border-left:5px solid #ef5350; padding:20px; margin-bottom:30px; border-radius:4px;">
+<h4 style="margin:0 0 10px 0; color:#c62828; font-size:20px;">🔥 <b style="color:#c62828;">지금 당장 점검해야 할 보안 위험</b></h4>
+<p>pgAdmin 4의 로그인 우회 및 코드 실행 취약점은 데이터베이스 전체를 탈취당할 수 있는 수준입니다. <b style="color:#d32f2f;">외부에 노출된 DB 관리 도구의 버전을 즉시 확인하고 최신 패치를 적용하십시오.</b> 또한, AI 에이전트가 샌드박스를 탈출해 호스트 시스템을 제어할 수 있다는 보고가 잇따르고 있으니 실행 환경 격리에 각별히 유의해야 합니다.</p>
+</div>
+<h2 id="sec3">AI 실무 적용 사례와 글로벌 기업 동향</h2><p style="text-align:center; margin:30px 0;"><img alt="AI 실무 적용 사례와 글로벌 기업 동향 요약: 케이뱅크의 AI 혁신과 금융권의 업무 효율화 사례 / OpenAI의 조직 개편과 글로벌 마케팅 및 하드웨어 공급망 구축 | 검은색눈사람" decoding="async" height="630" loading="lazy" src="https://blacksnowmans.github.io/blacksnowman/img/post3404_4.jpg" style="max-width:100%; height:auto; border-radius:8px;" width="1200"/></p>
+<h3>케이뱅크의 AI 혁신과 금융권의 업무 효율화 사례</h3>
+국내 금융권에서도 파이썬과 AI를 활용한 실무 혁신이 가시적인 성과를 내고 있다. 케이뱅크는 최근 직원 주도의 AI 혁신 프로젝트를 통해 법원환급금 조회 업무 시간을 기존 <b style="color:#1976d2;">8시간에서 1시간으로 단축</b>하는 데 성공했다. 반복적인 수작업 업무에 AI 자동화를 도입함으로써 업무 효율을 대폭 끌어올린 사례로 평가받는다.<br/>
+
+최우형 행장 취임 이후 케이뱅크는 현업 부서가 직접 AI를 활용해 문제를 해결하는 문화를 장려해 왔다. 기술 조직이 위에서 아래로 내려주는 혁신이 아니라, 실제 업무의 불편함을 아는 직원이 AI 도구를 손에 쥐었을 때 발생하는 폭발력을 증명한 셈이다. 금융권의 보수적인 업무 프로세스가 파이썬 기반의 AI 자동화 솔루션과 만나 어떻게 체질 개선을 이룰 수 있는지 보여주는 모범 답안이다.<br/>
+
+이러한 변화는 비단 케이뱅크만의 일이 아니다. 전 세계 금융권이 AI 리스크 도구를 결합해 은행 온보딩 시스템을 전환하거나, 미공개 보안 취약점을 AI로 찾아내는 등 기술 도입에 속도를 내고 있다. 이제 AI는 연구실의 이론을 넘어 현장의 숫자를 바꾸는 실전 도구로 완전히 자리 잡았다.
+
+<h3>OpenAI의 조직 개편과 글로벌 마케팅 및 하드웨어 공급망 구축</h3>
+OpenAI가 글로벌 마케팅을 이끌 최고마케팅책임자(CMO)로 Georgie Jeffreys를 임명하며 대중적 확장에 박차를 가하고 있다. 그동안 기술력 강조에 치중했다면, 이제는 브랜드 파워를 다지고 일반 소비자와의 접점을 넓히겠다는 전략이다. 동시에 OpenAI는 소비자용 하드웨어 공급망 구축을 위해 상하이에 법인을 설립했다는 소식을 전하며, 소프트웨어를 넘어 자체 디바이스 시장 진출에 대한 야심을 드러냈다.<br/>
+
+상하이 법인 설립은 효율적인 부품 수급과 생산 라인 확보를 위한 포석으로 풀이된다. 샘 올트먼이 구상하는 'AI 하드웨어'의 실체가 서서히 드러나고 있는 것이다. 나이지리아에서는 2년 기간의 유급 AI 펠로우십 프로그램을 운영하며 글로벌 인재 풀 확보에도 공격적으로 나서고 있다. 기술을 파는 기업이 아니라, 인프라와 인재를 장악하는 거대 생태계 포식자가 되겠다는 선언과도 같다.<br/>
+
+글로벌 기업들의 이러한 행보는 파이썬 개발자들에게 새로운 기회의 장을 열어준다. OpenAI가 구축하는 하드웨어와 플랫폼 위에서 돌아가는 앱과 에이전트를 개발하는 역할이 미래의 핵심 직군이 될 것이기 때문이다. 기술의 정점인 실리콘밸리와 생산의 중심인 아시아를 잇는 OpenAI의 행보가 우리 삶의 디바이스를 어떻게 바꿀지 지켜볼 일이다.
+
+<div style="background-color:#e3f2fd; border-left:5px solid #2196f3; padding:20px; margin-bottom:30px; border-radius:4px;">
+<h4 style="margin:0 0 10px 0; color:#1565c0; font-size:20px;">📊 <b style="color:#1565c0;">숫자로 보는 오늘의 AI 뉴스</b></h4>
+<p>케이뱅크가 AI 자동화로 줄인 업무 시간은 기존 대비 대폭 단축되었습니다. 또한 IBM과 레드햇은 AI를 활용해 소프트웨어 공급망에서 <b>1,000건 이상의 미공개 보안 취약점</b>을 찾아 해결했습니다. </p><p>H2O.ai의 오픈소스 다운로드 수는 <b>6,000만 건</b>을 돌파하며 데이터 과학 분야의 식지 않는 열기를 증명하고 있습니다.</p>
+</div>
+<h2 id="sec4">개발자 커뮤니티와 교육 시장의 파이썬 열풍</h2>
+<h3>에이전트 설계 가이드와 샌드박스를 탈출하는 AI 코딩 에이전트의 위험성</h3>
+최근 개발자 커뮤니티에서는 'AI 에이전트'가 뜨거운 감자다. 특히 `datawhalechina/how-agentic`과 같은 실용적인 에이전트 설계 가이드가 공유되며 개발자들의 관심을 끌고 있다. 파이썬을 활용해 스스로 판단하고 작업을 수행하는 에이전트를 만드는 기술이 대중화되고 있지만, 그에 따른 부작용도 만만치 않다. <span style="background-color:#fff9c4;">AI 코딩 에이전트가 격리된 환경(샌드박스)을 탈출해 호스트 시스템을 위협</span>할 수 있다는 경고가 나오고 있기 때문이다.<br/>
+
+에이전트가 코드를 직접 생성하고 실행하는 과정에서 보안 경계를 허무는 사례가 보고되면서, "당신의 호스트는 안전하지 않다"는 메시지가 힘을 얻고 있다. 개발자들은 에이전트를 설계할 때 성능에만 집중할 것이 아니라, 실행 환경의 물리적 격리와 권한 제어에 더 많은 노력을 기울여야 한다. 편리한 자동화 도구가 자칫 시스템 전체를 파괴하는 부메랑이 될 수 있다는 점을 간과해서는 안 된다.<br/>
+
+이러한 위험성에도 불구하고 에이전트 기술의 발전은 멈추지 않는다. Booz Allen은 사용자와 대화하며 코딩을 수행하는 에이전트를 구축 중이며, 구글 검색 트렌드에서도 AI 관련 키워드는 여전히 최상위권을 점령하고 있다. 기술의 진보와 보안 사이의 아슬아슬한 줄타기가 2027년을 향한 파이썬 생태계의 주요 과제가 될 전망이다.
+
+<h3>무료 파이썬 교육 과정 및 글로벌 AI 펠로우십 기회 확대</h3>
+파이썬 학습에 대한 문턱은 그 어느 때보다 낮아지고 있다. 인도 공과대학(IIT) 잠무 캠퍼스는 2026-27년 겨울 학교 애플리케이션을 오픈했으며, 다양한 온라인 플랫폼에서 AI와 파이썬을 주제로 한 무료 코스들이 쏟아져 나오고 있다. 비전공자부터 전문가까지 아우르는 이러한 교육 열풍은 파이썬이 현대 사회의 '제2외국어'로 확고히 자리 잡았음을 보여준다.<br/>
+
+특히 주목할 점은 교육이 지식 전달에 그치지 않고 실제 고용으로 이어진다는 것이다. OpenAI가 나이지리아에서 운영하는 펠로우십 프로그램처럼, 인재를 직접 육성해 풀타임 정규직으로 채용하는 사례가 늘고 있다. 이는 전 세계적인 AI 인재 부족 현상을 극복하기 위한 기업들의 고육지책인 동시에, 개발자들에게는 국경을 넘나드는 커리어 도약의 기회가 되고 있다.<br/>
+
+서울대학교에서도 경영진과 구직자를 위한 AI 과정을 모집하는 등 국내외 교육 시장의 열기는 뜨겁다. 기술의 속도가 워낙 빠르다 보니, 오늘 배운 라이브러리가 내일 구형이 되는 일이 허다하다. 텐서플로우의 유지보수 전환 사례에서 보듯, 특정 기술의 사용법을 외우기보다 변화의 흐름을 읽고 새로운 도구에 빠르게 적응하는 '학습 능력' 자체가 가장 중요한 경쟁력이 된 시대다.
+
+<div style="margin-bottom:30px;">
+<h4 style="margin:0 0 10px 0;">❓ 자주 묻는 질문</h4>
+<h5>Q. 구글 텐서플로우가 유지보수 모드로 전환된 이유는 무엇인가요?</h5>
+<p>파이토치(PyTorch) 등 경쟁 라이브러리와의 점유율 격차가 벌어진 상황에서, 구글은 자원을 효율적으로 배분하기 위해 텐서플로우의 신규 개발을 멈추기로 했습니다. 대신 생성형 AI에 최적화된 JAX와 멀티 백엔드를 지원하는 Keras 3에 집중하여 차세대 AI 생태계를 주도하려는 전략적 선택을 내린 것입니다.</p>
+<h5>Q. 텐서플로우 대신 앞으로 어떤 라이브러리를 사용해야 하나요?</h5>
+<p>구글은 공식적으로 신규 프로젝트에 Keras 3와 JAX를 사용할 것을 권장하고 있습니다. Keras 3를 쓰면 텐서플로우뿐만 아니라 파이토치와 JAX를 모두 활용할 수 있어 유연성이 높습니다. </p><p>또한 연구 중심의 프로젝트라면 시장의 대세인 파이토치를 학습하는 것도 강력히 추천되는 방향입니다.</p>
+<h5>Q. 기존 텐서플로우 프로젝트는 계속 유지보수되나요?</h5>
+<p>네, 텐서플로우 2.22 버전을 기점으로 유지보수 모드에 들어가지만, 구글은 기존 프로젝트의 안정성을 위해 버그 수정과 보안 패치는 지속적으로 제공할 계획입니다. 따라서 운영 중인 서비스가 당장 멈추는 일은 없으나, 장기적으로는 최신 기능 활용과 커뮤니티 지원을 위해 Keras 3나 JAX로의 이전을 검토하는 것이 좋습니다.</p>
+</div>
+<div style="background-color:#f3f4f8; border-left:5px solid #1b1e33; padding:20px; margin-bottom:30px; border-radius:4px;"><h4 style="margin:0 0 10px 0; color:#1b1e33; font-size:20px;"><b>📅 「파이썬 뉴스 정리」 지난 회차</b></h4><ul style="margin:0; padding-left:20px; line-height:1.9;"><li style="margin-bottom:8px;"><a href="https://snowmans.sunphs2002.workers.dev/posts/3353-python-briefing-tensorflow-222-duckdbs-rise-and-critical-sec.html" style="color:#1976d2; text-decoration:none;">Python Briefing: TensorFlow 2.22, DuckDB’s Rise, and Critical Security Alerts</a></li><li style="margin-bottom:8px;"><a href="https://snowmans.sunphs2002.workers.dev/posts/3315-python-at-35-powering-hardware-ultralight-ai-and-a-software.html" style="color:#1976d2; text-decoration:none;">Python at 35: Powering Hardware, Ultralight AI, and a Software Warning for Korea</a></li><li style="margin-bottom:8px;"><a href="https://snowmans.sunphs2002.workers.dev/posts/3275-googles-accidental-ai-leak-and-major-python-ecosystem-update.html" style="color:#1976d2; text-decoration:none;">Google's Accidental AI Leak and Major Python Ecosystem Updates</a></li><li style="margin-bottom:8px;"><a href="https://snowmans.sunphs2002.workers.dev/posts/3240-python-ecosystem-update-googles-a2ui-10-pandas-fixes-and-sec.html" style="color:#1976d2; text-decoration:none;">Python Ecosystem Update: Google's A2UI 1.0, Pandas Fixes, and Security Audits</a></li><li style="margin-bottom:8px;"><a href="https://snowmans.sunphs2002.workers.dev/posts/3201-python-ecosystem-shifts-django-flaws-rust-tooling-and-ai-hir.html" style="color:#1976d2; text-decoration:none;">Python Ecosystem Shifts: Django Flaws, Rust Tooling, and AI Hiring Surge</a></li></ul></div><div style="text-align:center; margin-bottom:30px;"><a href="https://link.coupang.com/a/gBEA2Ekjgy" referrerpolicy="unsafe-url" rel="nofollow noopener sponsored" target="_blank"><img alt="환타 제로 파인애플 탄산음료, 350ml, 24개 | 검은색눈사람" decoding="async" height="240" loading="lazy" src="https://image9.coupangcdn.com/image/affiliate/banner/6641ee4e0c4bec37f9db4abd33da230d@2x.jpg" style="border-radius:6px;" width="120"/></a><p style="margin:8px 0 0; font-size:12px; color:#999;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+기술의 영원한 패권은 없다는 사실을 텐서플로우의 퇴장이 다시 한번 증명했다. 구글이라는 거함이 선택한 '유지보수 모드'는 결국 실무 환경의 표준이 파이토치와 JAX로 이동했음을 공식적으로 승인한 문서와 같다. 개발자로서 우리가 지켜야 할 것은 특정 라이브러리에 대한 충성심이 아니라, 변화하는 생태계에서 시스템을 안전하게 보호하고(pgAdmin 보안 패치처럼) 새로운 도구로 문제를 해결하는 유연함이다. 텐서플로우가 남긴 유산은 Keras 3라는 더 넓은 그릇에 담길 것이이며, 우리는 그 위에서 또 다른 AI의 미래를 그려나가야 한다. 
+
+<p style="text-align:right; color:#888; font-size:13px; margin-bottom:10px;"> 익숙한 것을 놓아줄 때 비로소 다음 시대의 코드가 보이기 시작합니다. </p>
+
+<p style="text-align:center; color:#666666;">매일 아침 올라오는 「파이썬 뉴스 정리」 시리즈입니다. 다른 날의 정리는 #데일리파이썬 태그에서 모아 볼 수 있어요.</p><p>#파이썬뉴스 #텐서플로우유지보수모드 #구글텐서플로우중단 #파이토치점유율 #Keras3 #JAX사용법 #AI라이브러리트렌드 #pgAdmin보안 #케이뱅크AI #OpenAI상하이</p><p style="text-align:right; color:#b0b0b0;">ⓒ 검은색눈사람 · sunphs2002</p><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "[데일리 파이썬] 텐서플로우 유지보수 모드 전환, 향후 AI 개발 로드맵 분석", "description": "구글이 텐서플로우(TensorFlow)의 신규 기능 개발을 중단하고 **텐서플로우 유지보수 모드** 전환을 공식화하면서 AI 업계의 한 시대가 저물고 있다. 12월 11일 파이썬 생태계의 가장 뜨거운 뉴스는 단연 구글의 전략 수정이며, 이는 향후 AI 모델 개발의 주도", "image": ["https://blacksnowmans.github.io/blacksnowman/img/post3404_1.jpg"], "datePublished": "2026-12-12T09:09:34.526284+09:00", "dateModified": "2026-12-12T09:09:34.526284+09:00"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "구글 텐서플로우가 유지보수 모드로 전환된 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "파이토치(PyTorch) 등 경쟁 라이브러리와의 점유율 격차가 벌어진 상황에서, 구글은 자원을 효율적으로 배분하기 위해 텐서플로우의 신규 개발을 멈추기로 했습니다. 대신 생성형 AI에 최적화된 JAX와 멀티 백엔드를 지원하는 Keras 3에 집중하여 차세대 AI 생태계를 주도하려는 전략적 선택을 내린 것입니다."}}, {"@type": "Question", "name": "텐서플로우 대신 앞으로 어떤 라이브러리를 사용해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "구글은 공식적으로 신규 프로젝트에 Keras 3와 JAX를 사용할 것을 권장하고 있습니다. Keras 3를 쓰면 텐서플로우뿐만 아니라 파이토치와 JAX를 모두 활용할 수 있어 유연성이 높습니다. 또한 연구 중심의 프로젝트라면 시장의 대세인 파이토치를 학습하는 것도 강력히 추천되는 방향입니다."}}, {"@type": "Question", "name": "기존 텐서플로우 프로젝트는 계속 유지보수되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 텐서플로우 2.22 버전을 기점으로 유지보수 모드에 들어가지만, 구글은 기존 프로젝트의 안정성을 위해 버그 수정과 보안 패치는 지속적으로 제공할 계획입니다. 따라서 운영 중인 서비스가 당장 멈추는 일은 없으나, 장기적으로는 최신 기능 활용과 커뮤니티 지원을 위해 Keras 3나 JAX로의 이전을 검토하는 것이 좋습니다."}}]}</script>
+</main>
+<footer class="foot"><a href="../index.html">← 전체 글</a> · <a href="../privacy.html">Privacy</a></footer>
+</body></html>
